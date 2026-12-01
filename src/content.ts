@@ -112,7 +112,7 @@ const RECORDED: Series[] = [
     ['Being the one who reaches out', 10, "Someone has to go first. Why it's usually worth it being you.", 'Who are you waiting to hear from first?'],
   ]),
   series('spades', 'A', 'safe-path', 'Leaving the safe path', [
-    ['The job that looked fine on paper', 12, 'Good salary, pension, holidays. Why that still was not enough, and how long it took me to admit it.', "What part of your life looks fine on paper but doesn't feel it?"],
+    ['Finding your ikigai', 12, "Ikigai is a Japanese idea about purpose: the overlap of what you enjoy, what the world needs, what you can be paid for and what you're good at. Where my first jobs fit, from a motorbike garage to £4.20 an hour as a lifeguard, and why it's okay not to know yet.", 'If you were offered your job today, would you take it?'],
     ['Fear versus evidence', 11, 'Writing down what you are scared of, then writing down what you actually know. They are rarely the same list.', "What's the actual evidence behind the fear that's stopping you?"],
     ['Telling people', 9, 'Family, friends, colleagues. Whose opinion gets a vote and whose just gets heard.', 'Whose opinion are you most afraid of, and why does it get a vote?'],
     ['The first month after', 14, 'The first month after a big change is the hardest. What I would put in place before jumping again.', 'What would you need in place to get through the first month of a big change?'],
