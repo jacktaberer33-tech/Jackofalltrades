@@ -98,7 +98,7 @@ function series(suit: SuitId, rank: Rank, slug: string, title: string, seeds: Le
 
 const RECORDED: Series[] = [
   series('hearts', 'A', 'hard-thing', 'Saying the hard thing', [
-    ['The conversation you keep rehearsing', 12, "Everyone has one conversation they've played out in the shower a hundred times. Why rehearsing it feels like progress, and why it isn't.", 'Who needs to hear something from you that you keep putting off?'],
+    ['The conversation you keep rehearsing', 11, "Everyone has a conversation they've played out in their head a hundred times. Why rehearsing it feels like preparing, what talking to strangers taught me, and my three rules for the hard ones: listen properly, ask them to put the question again, and adapt instead of over-planning.", 'What conversation are you still rehearsing?'],
     ["Honest isn't the same as harsh", 10, 'Honesty is about what you say. Harshness is about how. I have got this wrong more times than I can count.', 'When did you use honesty as an excuse to hurt someone?'],
     ['Hearing it back', 9, 'Taking hard feedback without building a defence before the other person has finished talking.', "What feedback have you heard more than once and ignored?"],
   ]),
@@ -128,7 +128,7 @@ const RECORDED: Series[] = [
   ]),
   series('clubs', 'A', 'seek-discomfort', 'Seek discomfort', [
     ['Why I go looking for it', 12, "Comfort isn't the enemy. Never choosing anything else is.", 'When did you last choose the harder option when nobody was watching?'],
-    ['The second hour', 14, "The first hour of anything hard runs on adrenaline. The second hour is where you find out what you believe about yourself. This week: what I do when I want to stop, and why I don't trust the voice that says that's enough.", "What are you avoiding because it's uncomfortable, not because it's wrong?"],
+    ["When nobody's watching", 10, "Starting is the easy part. This one is about who you are once it stops being exciting and nobody's watching: a small moment at a running event in Cyprus, keeping your own standards, writing your goals down, and why, even on a bad day, you just don't quit.", 'What did you stop just before it got good?'],
     ['Cold starts', 9, 'Starting before you feel ready, every single time. Readiness turns up halfway through.', 'What are you waiting to feel ready for?'],
     ['Knowing when to stop', 12, 'Discomfort on purpose is different from damage. How I tell the two apart.', "Where are you pushing through something you should be listening to?"],
   ]),
