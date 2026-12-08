@@ -23,3 +23,9 @@ export const LEGAL = {
   /** Date shown as "Last updated" on every policy. */
   updated: '26 November 2026',
 };
+
+/** Jack of All Trades on social media. Shown in the site footer and on the You page. */
+export const SOCIAL = [
+  { id: 'instagram', label: 'Instagram', handle: '@jackofalltrades_life', url: 'https://www.instagram.com/jackofalltrades_life/' },
+  { id: 'facebook', label: 'Facebook', handle: 'Jack Of All Trades', url: 'https://www.facebook.com/jackofalltrades.life' },
+] as const;

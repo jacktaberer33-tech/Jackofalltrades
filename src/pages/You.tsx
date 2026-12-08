@@ -8,6 +8,7 @@ import { referralLink } from '../referral';
 import { Link, useRouter } from '../router';
 import { Avatar, SuitMark } from '../components/Cards';
 import type { AdminMemberRow } from '../supabase';
+import { SocialLinks } from '../components/SocialLinks';
 
 export function You() {
   const { state, actions } = useStore();
@@ -83,6 +84,12 @@ export function You() {
 
       {!member.isAdmin && <YourHand />}
       {!member.isAdmin && (member.tier === 'ace' || member.tier === 'royal') && <BringAFriend />}
+
+      <section className="stack-10" aria-labelledby="follow-title">
+        <h2 id="follow-title" className="display-s">Follow along</h2>
+        <p className="small muted">Lesson clips, Mirror questions and Friday Table news, on Instagram and Facebook.</p>
+        <SocialLinks className="social-row" linkClassName="btn btn--outline btn--sm" />
+      </section>
 
       <section className="stack-10" aria-labelledby="account-title">
         <h2 id="account-title" className="display-s">Account</h2>
