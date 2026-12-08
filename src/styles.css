@@ -528,6 +528,10 @@ a.link-btn { display: inline-flex; align-items: center; }
 .footer__brand .suit { color: var(--block-ink); }
 .footer__link { color: var(--block-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .footer__link:hover { text-decoration-thickness: 2px; }
+.footer__social { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer__social-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.social-row a { gap: 8px; }
 
 /* ---------- Join sheet ---------- */
 .sheet-backdrop {
