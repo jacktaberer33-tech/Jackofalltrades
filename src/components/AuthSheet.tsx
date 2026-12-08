@@ -6,9 +6,11 @@ import { PAYMENTS_LIVE } from '../config';
 import { Icon } from './Icon';
 import { UNCONFIRMED, suggestEmail } from '../supabase';
 
+const NOT_YET = "Your email isn't confirmed yet. Tap the button in the email from hello@jackofalltrades.life, then come back here.";
+
 export type AuthMode = 'signup' | 'signin' | 'reset' | 'newPassword';
 
-export function AuthSheet({ mode: initialMode, tier: initialTier = 'deck', term: initialTerm, royalFull = false, onClose, onSignedIn }: {
+export function AuthSheet({ mode: initialMode, tier: initialTier = 'deck', term: initialTerm, royalFull = false, onClose, onSignedIn, signedIn }: {
   mode: AuthMode;
   tier?: Tier;
   term?: Term;
@@ -16,6 +18,8 @@ export function AuthSheet({ mode: initialMode, tier: initialTier = 'deck', term:
   royalFull?: boolean;
   onClose: () => void;
   onSignedIn?: (plan: Tier | null, term: Term | null) => void;
+  /** True once a member is signed in, including from another tab (the one the confirmation link opened). */
+  signedIn?: boolean;
 }) {
   const { actions } = useStore();
   const [mode, setMode] = useState<AuthMode>(initialMode);
@@ -63,6 +67,44 @@ export function AuthSheet({ mode: initialMode, tier: initialTier = 'deck', term:
       setCooldown(60);
     }
   };
+
+  // Waiting for the confirmation link. It usually opens in a new tab (or another device), so this tab
+  // carries on by itself: straight away when the other tab signs in, or when they come back to it.
+  const handled = useRef(false);
+  const lastTry = useRef(0);
+  const finish = (plan: Tier | null, planTerm: Term | null) => {
+    if (handled.current) return;
+    handled.current = true;
+    onSignedIn?.(plan, planTerm);
+    onClose();
+  };
+  const waiting = !!sentTo || (mode === 'signin' && error === UNCONFIRMED);
+  useEffect(() => {
+    // Signed in by the tab the email opened: that tab already took them on (to the app or to payment).
+    if (signedIn && waiting) finish(null, null);
+  });
+  const tryContinue = async (quiet: boolean) => {
+    const to = (sentTo ?? email).trim();
+    if (!to || password.length < 8 || handled.current) return;
+    if (quiet) lastTry.current = Date.now();
+    else { setBusy(true); setError(null); }
+    const err = await actions.signIn(to, password);
+    if (!quiet) setBusy(false);
+    if (!err) finish(sentTo ? tier : null, sentTo ? term : null);
+    else if (!quiet) setError(err === UNCONFIRMED ? NOT_YET : err);
+  };
+  useEffect(() => {
+    if (!sentTo) return;
+    const onBack = () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastTry.current > 10_000) void tryContinue(true);
+    };
+    document.addEventListener('visibilitychange', onBack);
+    window.addEventListener('focus', onBack);
+    return () => {
+      document.removeEventListener('visibilitychange', onBack);
+      window.removeEventListener('focus', onBack);
+    };
+  });
 
   const startAgain = () => {
     setSentTo(null);
@@ -149,6 +191,7 @@ export function AuthSheet({ mode: initialMode, tier: initialTier = 'deck', term:
                   ? "Open it to confirm your email, and you're on the Royal Flush waitlist."
                   : "Open it to confirm your email, then you'll go straight to payment."}
             </p>
+            <p className="small">Once you've tapped the button in the email, come back here and you'll go straight in.</p>
             <p className="small">Is that address right? If not, <button type="button" className="link-btn small" onClick={startAgain}>start again with the right one</button>.</p>
             <p className="small muted">Can't see it? Check your Junk or Spam folder. It's from hello@jackofalltrades.life, with the subject "Take your seat at the Table".</p>
             <p className="small muted">
@@ -159,6 +202,9 @@ export function AuthSheet({ mode: initialMode, tier: initialTier = 'deck', term:
             {resent && <p className="small" role="status">{resent}</p>}
             {error && <p className="form-error" role="alert">{error}</p>}
             <div className="stack-8">
+              <button type="button" className="btn btn--accent" disabled={busy} onClick={() => tryContinue(false)}>
+                {busy ? 'One moment…' : "I've confirmed, take me in"}
+              </button>
               <button type="button" className="btn btn--outline" disabled={busy || cooldown > 0} onClick={() => resend(sentTo)}>
                 {busy ? 'Sending…' : cooldown > 0 ? `Send it again (in ${cooldown}s)` : 'Send it again'}
               </button>

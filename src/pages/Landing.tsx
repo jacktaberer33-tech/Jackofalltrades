@@ -81,6 +81,7 @@ export function Landing() {
       return;
     }
     if (consumeEmailArrival()) {
+      actions.notify('ok', "Email confirmed. You're in.");
       const wanted = member.requestedTier;
       if (PAYMENTS_LIVE && wanted && wanted !== 'open' && !member.isAdmin && !isPaying(member) && TIER_RANK[wanted] > TIER_RANK[member.tier]) {
         checkout(wanted, member.requestedTerm);
@@ -297,7 +298,7 @@ export function Landing() {
 
       <SiteFooter />
 
-      {auth && <AuthSheet mode={auth.mode} tier={auth.tier} term={auth.term} royalFull={royalFull} onClose={() => setAuth(null)} onSignedIn={(plan, term) => { setPendingPlan(plan ? { tier: plan, term } : null); setOpenWhenReady(true); }} />}
+      {auth && <AuthSheet mode={auth.mode} tier={auth.tier} term={auth.term} royalFull={royalFull} onClose={() => setAuth(null)} signedIn={!!member} onSignedIn={(plan, term) => { setPendingPlan(plan ? { tier: plan, term } : null); setOpenWhenReady(true); }} />}
     </div>
   );
 }
