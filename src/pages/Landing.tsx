@@ -4,12 +4,13 @@ import { TermPicker } from '../components/TermPicker';
 import { isPaying, useStore } from '../store';
 import { PAYMENTS_LIVE } from '../config';
 import { useRouter } from '../router';
-import { CardFace, LogoMark } from '../components/Cards';
+import { CardFace } from '../components/Cards';
 import { SiteFooter } from '../components/SiteFooter';
 import { Icon } from '../components/Icon';
 import { AuthSheet, type AuthMode } from '../components/AuthSheet';
 import { FrontLesson } from '../components/FrontLesson';
 import { pendingRef } from '../referral';
+import { PublicHeader, takeLandingIntent } from '../components/PublicHeader';
 
 // Captured before Supabase tidies the address bar: true when this visit came from a sign-up confirmation link.
 let arrivedFromEmail = (() => {
@@ -96,6 +97,14 @@ export function Landing() {
     else setAuth({ mode: 'signin', tier: 'deck' });
   };
 
+  // Arriving from another page's menu: go to the section they picked, or open Sign in.
+  useEffect(() => {
+    const intent = takeLandingIntent();
+    if (intent === 'signin') signIn();
+    else if (intent) window.setTimeout(() => scrollToId(intent), 60);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Joining from any button: new visitors sign up. Members go to checkout, or if they already pay, to
   // Stripe's confirm screen for the change. (If Royal Flush is full, checkout puts them on the waitlist.)
   const join = async (tier: Tier) => {
@@ -117,21 +126,7 @@ export function Landing() {
 
   return (
     <div className="landing">
-      <header className="site-header">
-        <div className="wrap site-header__inner">
-          <button type="button" className="brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <LogoMark />
-            <span>Jack of All Trades</span>
-          </button>
-          <nav className="site-nav" aria-label="Page">
-            <a href="#how" className="link-btn" onClick={jumpTo('how')}>How it works</a>
-            <a href="#tiers" className="link-btn" onClick={jumpTo('tiers')}>Membership</a>
-            <button type="button" className="btn btn--outline btn--sm" onClick={signIn}>
-              {member ? 'Open the app' : 'Sign in'}
-            </button>
-          </nav>
-        </div>
-      </header>
+      <PublicHeader here="landing" onSignIn={signIn} />
 
       {showInvite && (
         <aside className="invite" aria-label="Your invitation">
