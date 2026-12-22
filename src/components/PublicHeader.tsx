@@ -89,7 +89,7 @@ export function PublicHeader({ here, onSignIn }: { here: Here; onSignIn?: () => 
         <nav className="site-nav" aria-label="Site">
           {links('link-btn')}
           <button type="button" className="btn btn--outline btn--sm" onClick={signIn}>
-            {member ? 'Open the app' : 'Sign in'}
+            {member ? <>Open<span className="hide-small"> the app</span></> : 'Sign in'}
           </button>
           <button
             type="button"

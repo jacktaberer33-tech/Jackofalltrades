@@ -38,7 +38,7 @@ async function resend(path: string, body?: unknown): Promise<Record<string, unkn
 async function nextPost(): Promise<Post | null> {
   const { data, error } = await admin.from('blog_posts')
     .select('medium_id, slug, title, intro, words, written_at, status, note')
-    .in('status', ['queued', 'approved']).order('written_at').limit(1).maybeSingle();
+    .in('status', ['queued', 'approved']).order('queue_at').limit(1).maybeSingle();
   if (error) throw error;
   return data;
 }
@@ -62,6 +62,25 @@ function memberEmail(p: Post) {
   return { subject: p.title, html, text, link };
 }
 
+/** Copies any picture still on Medium's servers into our own storage, so posts don't depend on Medium. */
+async function hostPictures() {
+  const { data, error } = await admin.from('blog_posts').select('medium_id, body_html').like('body_html', '%medium.com/%').limit(20);
+  if (error) throw error;
+  for (const p of data ?? []) {
+    let html: string = p.body_html;
+    for (const [, src] of html.matchAll(/<img src="(https:\/\/[a-z0-9.-]*medium\.com\/[^"]+)"/g)) {
+      const res = await fetch(src);
+      const type = res.headers.get('content-type')?.split(';')[0] ?? '';
+      if (!res.ok || !type.startsWith('image/')) { console.error('Picture not copied', src, res.status); continue; }
+      const path = `medium/${p.medium_id}-${src.split('/').pop()!.replace(/[^a-zA-Z0-9.]/g, '')}`;
+      const { error: upErr } = await admin.storage.from('blog').upload(path, await res.arrayBuffer(), { contentType: type, upsert: true });
+      if (upErr) { console.error('Picture not saved', src, upErr); continue; }
+      html = html.replaceAll(src, admin.storage.from('blog').getPublicUrl(path).data.publicUrl);
+    }
+    if (html !== p.body_html) await admin.from('blog_posts').update({ body_html: html }).eq('medium_id', p.medium_id);
+  }
+}
+
 /** Adds Medium posts published since the last look, so the queue keeps up with what Jack writes. */
 async function importNew(): Promise<number> {
   const res = await fetch(FEED, { headers: { 'User-Agent': 'JackOfAllTradesBlog/1.0 (+https://jackofalltrades.life)' } });
@@ -79,6 +98,7 @@ async function importNew(): Promise<number> {
 async function preview() {
   let added = 0;
   try { added = await importNew(); } catch (err) { console.error('Medium import failed; carrying on with the queue', err); }
+  try { await hostPictures(); } catch (err) { console.error('Copying pictures failed', err); }
   const p = await nextPost();
   if (!p) return { added, preview: 'queue empty' };
   if (p.status === 'approved') return { added, preview: 'already approved' };

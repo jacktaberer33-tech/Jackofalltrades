@@ -1188,3 +1188,17 @@ a.brand { text-decoration: none; }
 .blog-decide { padding: 22px; border: 2px solid var(--ink); }
 .blog-decide__row { display: flex; flex-wrap: wrap; gap: 10px; }
 .blog-next .card { padding: 24px; }
+.write-title { font-size: 22px; font-weight: 700; }
+.write-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; padding-block: 8px; background: var(--surface); }
+.write-tool { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.write-tool:hover, .write-tool[aria-expanded="true"] { border-color: var(--ink); }
+.write-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.write-panel .input { width: 100%; }
+.write-box { min-height: 380px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.write-box:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.write-delete { background: none; border: 0; padding: 10px 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.queue summary { cursor: pointer; font-weight: 700; padding-block: 8px; }
+.queue ol { padding-left: 2em; margin-top: 8px; }
+.queue li + li { margin-top: 8px; }
+.queue a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 480px) { .hide-small { display: none; } }

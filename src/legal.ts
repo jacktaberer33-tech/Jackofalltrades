@@ -81,7 +81,7 @@ const privacy: LegalDoc = {
         { h3: 'Technical information' },
         { p: `When you visit the site, the companies that host it automatically record technical details such as your IP address, browser type and the time of each request. These logs are used to keep the service secure, stop abuse and fix problems. Lawful basis: legitimate interests.` },
         { h3: 'The blog' },
-        { p: `The Blog page shows posts I first wrote on Medium, to read here in full. Any pictures in them load from Medium's servers. Like any website, Medium sees your IP address when your browser fetches them.` },
+        { p: `The Blog page shows posts I've written, to read here in full. Many of them first appeared on Medium. The posts and their pictures are stored with the rest of the site, so reading them doesn't send anything to Medium.` },
         { h3: 'Visit statistics' },
         { p: `When you visit the site, a small script from Metricool counts the visit: which pages you view, and roughly which country you're in, worked out from your IP address at the time. It doesn't use cookies, and Metricool doesn't store your IP address. I only see totals, not who visited. I use them to understand which of my posts bring people to the site. Lawful basis: my legitimate interest in understanding how people find the site. You can object at any time by emailing me, or block the script with any standard content blocker.` },
         { h3: 'Calls' },

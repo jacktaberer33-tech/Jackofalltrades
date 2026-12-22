@@ -15,6 +15,7 @@ import { Legal } from './pages/Legal';
 import { Services } from './pages/Services';
 import { Blog } from './pages/Blog';
 import { BlogPost } from './pages/BlogPost';
+import { BlogWrite } from './pages/BlogWrite';
 
 // Captured before Supabase tidies the address bar: an email link that has expired or was already used
 // arrives as #error=…&error_code=otp_expired&error_description=…
@@ -93,6 +94,8 @@ function Screens() {
     content = <Legal key={route.doc} slug={route.doc} />;
   } else if (route.name === 'services') {
     content = <Services />;
+  } else if (route.name === 'write') {
+    content = <BlogWrite key={route.slug ?? 'new'} slug={route.slug} />;
   } else if (route.name === 'blog') {
     content = route.slug ? <BlogPost key={route.slug} slug={route.slug} /> : <Blog />;
   } else if (state.status === 'loading' && needsMember) {
