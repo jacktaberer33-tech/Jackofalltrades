@@ -4,7 +4,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { Link } from '../router';
 import { useStore } from '../store';
 import { supabase } from '../supabase';
-import { fetchAdminPost, type AdminPost } from './BlogPost';
+import { fetchAdminPost, fetchQueue, type AdminPost, type QueueItem } from './BlogPost';
 
 type SitePost = { medium_id: string; slug: string; title: string; excerpt: string; written_at: string; live_at: string };
 
@@ -19,6 +19,7 @@ export function Blog() {
   const [failed, setFailed] = useState(false);
   const isAdmin = !!useStore().state.member?.isAdmin;
   const [next, setNext] = useState<AdminPost | null>(null);
+  const [queue, setQueue] = useState<QueueItem[]>([]);
 
   // Only posts that have gone out in the weekly email. The rest of the archive stays hidden until its Sunday.
   useEffect(() => {
@@ -30,9 +31,10 @@ export function Blog() {
   }, []);
 
   useEffect(() => {
-    if (!isAdmin) { setNext(null); return; }
+    if (!isAdmin) { setNext(null); setQueue([]); return; }
     let live = true;
     void fetchAdminPost().then((p) => { if (live) setNext(p); });
+    void fetchQueue().then((q) => { if (live) setQueue(q); });
     return () => { live = false; };
   }, [isAdmin]);
 
@@ -41,6 +43,12 @@ export function Blog() {
     document.title = 'Blog · Jack of All Trades';
     return () => { document.title = before; };
   }, []);
+
+  const lists: [string, QueueItem[]][] = [
+    ['Drafts', queue.filter((q) => q.status === 'draft')],
+    ['The queue', queue.filter((q) => q.status === 'queued' || q.status === 'approved')],
+    ['Skipped', queue.filter((q) => q.status === 'skipped')],
+  ];
 
   return (
     <div className="landing blog-page">
@@ -55,10 +63,11 @@ export function Blog() {
           </div>
         </section>
 
-        {next && (
+        {isAdmin && (
           <section className="band band--paper blog-next" aria-label="Next blog email">
             <div className="wrap card stack-16">
               <p className="eyebrow">Only you can see this</p>
+              {next ? (<>
               <h2 className="display-s">Next up: {next.title}</h2>
               <p>
                 {next.status === 'approved'
@@ -66,7 +75,24 @@ export function Blog() {
                   : 'Waiting for you. Nothing goes out on Sunday unless you approve it.'}{' '}
                 {next.left} {next.left === 1 ? 'post' : 'posts'} in the queue.
               </p>
-              <p><Link to={`/blog/${next.slug}`} className="btn btn--accent">Read and decide</Link></p>
+              </>) : <h2 className="display-s">Nothing in the queue</h2>}
+              <div className="blog-decide__row">
+                {next && <Link to={`/blog/${next.slug}`} className="btn btn--accent">{next.status === 'approved' ? 'See the post' : 'Read and decide'}</Link>}
+                <Link to="/blog/write" className="btn btn--outline">Write a post</Link>
+              </div>
+              {lists.map(([label, items]) => items.length > 0 && (
+                <details key={label} className="queue">
+                  <summary>{label} ({items.length})</summary>
+                  <ol>
+                    {items.map((q) => (
+                      <li key={q.slug}>
+                        <Link to={q.status === 'draft' ? `/blog/write/${q.slug}` : `/blog/${q.slug}`}>{q.title}</Link>
+                        {q.status === 'approved' && ' (approved)'}{q.flagged && q.status !== 'skipped' && ' (check this one)'}
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              ))}
             </div>
           </section>
         )}

@@ -14,7 +14,8 @@ export type Route =
   | { name: 'you' }
   | { name: 'legal'; doc: LegalSlug }
   | { name: 'services' }
-  | { name: 'blog'; slug?: string };
+  | { name: 'blog'; slug?: string }
+  | { name: 'write'; slug?: string };
 
 export function parse(path: string): Route {
   const parts = path.replace(/^\/+/, '').split('/').filter(Boolean);
@@ -27,7 +28,9 @@ export function parse(path: string): Route {
     case 'you': return { name: 'you' };
     case 'privacy': case 'terms': case 'guidelines': return { name: 'legal', doc: parts[0] };
     case 'services': return { name: 'services' };
-    case 'blog': return parts[1] ? { name: 'blog', slug: decodeURIComponent(parts[1]) } : { name: 'blog' };
+    case 'blog':
+      if (parts[1] === 'write') return parts[2] ? { name: 'write', slug: decodeURIComponent(parts[2]) } : { name: 'write' };
+      return parts[1] ? { name: 'blog', slug: decodeURIComponent(parts[1]) } : { name: 'blog' };
     default: return { name: 'landing' };
   }
 }

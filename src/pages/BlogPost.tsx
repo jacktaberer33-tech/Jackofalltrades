@@ -8,13 +8,19 @@ import { supabase } from '../supabase';
 type Post = { medium_id: string; title: string; body_html: string; words: number; written_at: string; live_at: string | null };
 export type AdminPost = Post & {
   slug: string; intro: string; note: string | null; is_next: boolean; left: number;
-  status: 'queued' | 'approved' | 'sending' | 'sent' | 'skipped';
+  status: 'draft' | 'queued' | 'approved' | 'sending' | 'sent' | 'skipped';
 };
 
 /** Jack only: the next post in the weekly queue, or a given one. Anyone else gets null. */
 export async function fetchAdminPost(slug?: string): Promise<AdminPost | null> {
   const { data } = await supabase.rpc('blog_admin_next', { p_slug: slug ?? null });
   return (data as AdminPost | null) ?? null;
+}
+
+export type QueueItem = { slug: string; title: string; status: 'draft' | 'queued' | 'approved' | 'skipped'; flagged: boolean };
+export async function fetchQueue(): Promise<QueueItem[]> {
+  const { data } = await supabase.rpc('blog_admin_list');
+  return (data as QueueItem[] | null) ?? [];
 }
 
 export function BlogPost({ slug }: { slug: string }) {
@@ -66,6 +72,9 @@ export function BlogPost({ slug }: { slug: string }) {
           <p><Link to="/blog">← All posts</Link></p>
           {post === undefined && <p className="muted" role="status">Loading…</p>}
           {post === null && <p>That post isn't here. It may not be out yet.</p>}
+          {admin && ['draft', 'sent'].includes(admin.status) && (
+            <p><Link to={`/blog/write/${admin.slug}`} className="btn btn--outline">Edit this post</Link></p>
+          )}
           {admin && ['queued', 'approved', 'skipped'].includes(admin.status) && (
             <div className="card stack-16 blog-decide">
               <p className="eyebrow">Only you can see this</p>
@@ -86,6 +95,7 @@ export function BlogPost({ slug }: { slug: string }) {
                 ) : (
                   <button type="button" className="btn btn--outline" disabled={busy} onClick={() => decide('queued')}>Undo</button>
                 )}
+                {admin.status !== 'skipped' && <Link to={`/blog/write/${admin.slug}`} className="btn btn--outline">Edit</Link>}
                 {admin.status === 'skipped' && <Link to="/blog" className="btn btn--accent">See the next one</Link>}
               </div>
               {error && <p className="form-error" role="alert">{error}</p>}
