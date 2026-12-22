@@ -34,7 +34,7 @@ function Screens() {
   const { route, navigate } = useRouter();
   const { state, actions } = useStore();
   // The join page and the policies are public; everything else needs a signed-in member.
-  const needsMember = route.name !== 'landing' && route.name !== 'legal' && route.name !== 'services' && route.name !== 'blog';
+  const needsMember = route.name !== 'landing' && route.name !== 'legal' && route.name !== 'services' && route.name !== 'blog' && route.name !== 'write';
 
   // Signed-out visitors land on the join page; signing in from there opens the app.
   useEffect(() => {

@@ -1172,7 +1172,7 @@ a.brand { text-decoration: none; }
 .post-card--loading span:nth-child(2) { height: 24px; width: 85%; }
 .post-card--loading span:last-child { width: 60%; }
 .blog-empty { max-width: 640px; }
-.blog-post > * { max-width: 700px; width: 100%; margin-inline: auto; }
+.blog-post > *:not(.sr-only) { max-width: 700px; width: 100%; margin-inline: auto; }
 .blog-post a { color: inherit; text-underline-offset: 3px; }
 .blog-post a.btn { text-decoration: none; }
 .blog-post a.btn--accent { color: var(--on-accent); }
