@@ -12,7 +12,9 @@ export type Route =
   | { name: 'table' }
   | { name: 'ace' }
   | { name: 'you' }
-  | { name: 'legal'; doc: LegalSlug };
+  | { name: 'legal'; doc: LegalSlug }
+  | { name: 'services' }
+  | { name: 'blog' };
 
 export function parse(path: string): Route {
   const parts = path.replace(/^\/+/, '').split('/').filter(Boolean);
@@ -24,6 +26,8 @@ export function parse(path: string): Route {
     case 'ace': return { name: 'ace' };
     case 'you': return { name: 'you' };
     case 'privacy': case 'terms': case 'guidelines': return { name: 'legal', doc: parts[0] };
+    case 'services': return { name: 'services' };
+    case 'blog': return { name: 'blog' };
     default: return { name: 'landing' };
   }
 }

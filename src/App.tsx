@@ -12,6 +12,8 @@ import { Table } from './pages/Table';
 import { Ace } from './pages/Ace';
 import { You } from './pages/You';
 import { Legal } from './pages/Legal';
+import { Services } from './pages/Services';
+import { Blog } from './pages/Blog';
 
 // Captured before Supabase tidies the address bar: an email link that has expired or was already used
 // arrives as #error=…&error_code=otp_expired&error_description=…
@@ -30,7 +32,7 @@ function Screens() {
   const { route, navigate } = useRouter();
   const { state, actions } = useStore();
   // The join page and the policies are public; everything else needs a signed-in member.
-  const needsMember = route.name !== 'landing' && route.name !== 'legal';
+  const needsMember = route.name !== 'landing' && route.name !== 'legal' && route.name !== 'services' && route.name !== 'blog';
 
   // Signed-out visitors land on the join page; signing in from there opens the app.
   useEffect(() => {
@@ -88,6 +90,10 @@ function Screens() {
   let content;
   if (route.name === 'legal') {
     content = <Legal key={route.doc} slug={route.doc} />;
+  } else if (route.name === 'services') {
+    content = <Services />;
+  } else if (route.name === 'blog') {
+    content = <Blog />;
   } else if (state.status === 'loading' && needsMember) {
     content = <Splash />;
   } else if (!needsMember || !state.member) {
