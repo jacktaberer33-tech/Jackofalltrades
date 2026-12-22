@@ -54,7 +54,7 @@ export function Blog() {
           <div className="wrap">
             {posts === null ? (
               <ul className="post-grid">
-                {[0, 1, 2].map((i) => <li key={i} className="post-card post-card--loading" aria-hidden="true"><span /><span /><span /></li>)}
+                {[0, 1, 2].map((i) => <li key={i} className="post-card post-card--loading" aria-hidden="true"><span /><span /><span /><span /></li>)}
               </ul>
             ) : posts.length === 0 ? (
               <div className="card blog-empty">
@@ -68,7 +68,7 @@ export function Blog() {
                 {posts.map((p) => (
                   <li key={p.url} className="post-card">
                     <a className="post-card__link" href={p.url} target="_blank" rel="noopener noreferrer">
-                      {p.image ? <img className="post-card__img" src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="post-card__img post-card__img--blank" aria-hidden="true">J</span>}
+                      {p.image && <img className="post-card__img" src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" />}
                       <span className="post-card__body">
                         {p.date && <span className="post-card__date">{day(p.date)}</span>}
                         <span className="post-card__title">{p.title}</span>

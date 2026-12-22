@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
     admin.from('enquiries').select('id', { count: 'exact', head: true }).gte('created_at', tenMinAgo),
   ]);
   if ((mine.count ?? 0) >= 3) return json({ error: "I've got your messages. I'll be in touch soon." }, 429);
-  if ((recent.count ?? 0) >= 20) return json({ error: "Lots of messages at once. Please try again in a few minutes." }, 429);
+  if ((recent.count ?? 0) >= 20) return json({ error: 'Lots of messages at once. Please try again in a few minutes.' }, 429);
 
   const { data: row, error: insertError } = await admin
     .from('enquiries')

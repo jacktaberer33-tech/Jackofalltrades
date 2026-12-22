@@ -27,14 +27,16 @@ const field = (xml: string, tag: string) => {
 };
 
 function excerptOf(html: string): string {
-  const text = decode(
-    html
-      .replace(/<figure[\s\S]*?<\/figure>/gi, ' ')
-      .replace(/<h[1-4][^>]*>[\s\S]*?<\/h[1-4]>/gi, ' ')
-      .replace(/<img[^>]*>/gi, ' ')
-      .replace(/<\/(p|li|blockquote)>/gi, ' ')
-      .replace(/<[^>]+>/g, ''),
-  ).replace(/\s+/g, ' ').trim();
+  // Paragraph by paragraph, so a subtitle without a full stop doesn't run into the first sentence.
+  const paras = html
+    .replace(/<figure[\s\S]*?<\/figure>/gi, ' ')
+    .replace(/<h[1-4][^>]*>[\s\S]*?<\/h[1-4]>/gi, ' ')
+    .replace(/<img[^>]*>/gi, ' ')
+    .split(/<\/(?:p|li|blockquote|h5|h6)>/i)
+    .map((part) => decode(part.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .map((t) => (/[.!?…:;"'’”)]$/.test(t) ? t : `${t}.`));
+  const text = paras.join(' ');
   if (text.length <= 220) return text;
   const cut = text.slice(0, 220);
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\-–—]+$/, '')}…`;
