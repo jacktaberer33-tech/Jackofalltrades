@@ -7,7 +7,6 @@ import { supabase } from '../supabase';
 import { fetchAdminPost, type AdminPost } from './BlogPost';
 
 type SitePost = { medium_id: string; slug: string; title: string; excerpt: string; written_at: string; live_at: string };
-const MEDIUM = 'https://medium.com/@jacktaberer33';
 
 const day = (iso: string | null) => {
   if (!iso) return '';
@@ -53,7 +52,6 @@ export function Blog() {
             <p className="eyebrow">Blog</p>
             <h1 className="display-l">What I'm thinking about</h1>
             <p className="lede">I write about whatever I'm learning at the time, and there's usually something hidden in each post for you to find.</p>
-            <p><a className="btn btn--outline" href={MEDIUM} target="_blank" rel="noopener noreferrer">Follow me on Medium<span className="sr-only"> (opens in a new tab)</span></a></p>
           </div>
         </section>
 

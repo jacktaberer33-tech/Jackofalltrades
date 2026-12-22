@@ -5,7 +5,7 @@ import { Link } from '../router';
 import { useStore } from '../store';
 import { supabase } from '../supabase';
 
-type Post = { medium_id: string; title: string; body_html: string; words: number; medium_url: string; written_at: string; live_at: string | null };
+type Post = { medium_id: string; title: string; body_html: string; words: number; written_at: string; live_at: string | null };
 export type AdminPost = Post & {
   slug: string; intro: string; note: string | null; is_next: boolean; left: number;
   status: 'queued' | 'approved' | 'sending' | 'sent' | 'skipped';
@@ -35,7 +35,7 @@ export function BlogPost({ slug }: { slug: string }) {
         if (a) { setAdmin(a); setPost(a); return; }
       }
       const { data } = await supabase.from('blog_posts')
-        .select('medium_id, title, body_html, words, medium_url, written_at, live_at').eq('slug', slug).maybeSingle();
+        .select('medium_id, title, body_html, words, written_at, live_at').eq('slug', slug).maybeSingle();
       if (live) setPost(data as Post | null);
     })();
     return () => { live = false; };
@@ -101,7 +101,6 @@ export function BlogPost({ slug }: { slug: string }) {
               </header>
               {/* Reduced to a short list of safe tags on import: supabase/functions/blog-weekly/clean.ts */}
               <div className="blog-post__body" dangerouslySetInnerHTML={{ __html: post.body_html }} />
-              <p><a href={post.medium_url} target="_blank" rel="noopener noreferrer">Read or comment on Medium<span className="sr-only"> (opens in a new tab)</span></a></p>
             </>
           )}
         </article>
