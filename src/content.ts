@@ -236,7 +236,7 @@ export const TIERS: TierInfo[] = [
     price: 'Free',
     per: '',
     pitch: "Start here and see if it's for you.",
-    perks: ['Weekly lesson clips on Instagram', 'My first lesson, Seek discomfort, free', 'A monthly email from me'],
+    perks: ['Weekly lesson clips on Instagram', 'My first lesson, Seek discomfort, free', 'A monthly email and a weekly blog from me'],
     options: [],
   },
   {
