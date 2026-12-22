@@ -21,7 +21,7 @@ export const LEGAL = {
   /** ICO registration number, shown once the data protection fee is paid. */
   icoNumber: 'ZC284788',
   /** Date shown as "Last updated" on every policy. */
-  updated: '26 November 2026',
+  updated: '22 December 2026',
 };
 
 /** Jack of All Trades on social media. Shown in the site footer and on the You page. */
