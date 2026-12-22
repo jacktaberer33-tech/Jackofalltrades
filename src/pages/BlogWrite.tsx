@@ -34,8 +34,10 @@ export function BlogWrite({ slug }: { slug?: string }) {
   const key = `joat-blog-${slug ?? 'new'}`;
 
   useEffect(() => {
+    const before = document.title;
     document.title = `${slug ? 'Edit' : 'Write'} a post · Jack of All Trades`;
     try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch { /* older browsers */ }
+    return () => { document.title = before; };
   }, [slug]);
 
   useEffect(() => {
