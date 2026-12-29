@@ -97,10 +97,11 @@ export function Landing() {
     else setAuth({ mode: 'signin', tier: 'deck' });
   };
 
-  // Arriving from another page's menu: go to the section they picked, or open Sign in.
+  // Arriving from another page's menu: go to the section they picked, or open Sign in or the free sign-up.
   useEffect(() => {
     const intent = takeLandingIntent();
     if (intent === 'signin') signIn();
+    else if (intent === 'joinfree') void join('open');
     else if (intent) window.setTimeout(() => scrollToId(intent), 60);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

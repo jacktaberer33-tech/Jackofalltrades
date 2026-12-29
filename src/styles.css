@@ -1172,6 +1172,8 @@ a.brand { text-decoration: none; }
 .post-card--loading span:nth-child(2) { height: 24px; width: 85%; }
 .post-card--loading span:last-child { width: 60%; }
 .blog-empty { max-width: 640px; }
+.blog-join { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.blog-join p { flex: 1 1 320px; font-size: 17px; line-height: 1.5; }
 .blog-post > *:not(.sr-only) { max-width: 700px; width: 100%; margin-inline: auto; }
 .blog-post a { color: inherit; text-underline-offset: 3px; }
 .blog-post a.btn { text-decoration: none; }

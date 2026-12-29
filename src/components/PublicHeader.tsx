@@ -4,10 +4,10 @@ import { useStore } from '../store';
 import { LogoMark } from './Cards';
 
 type Here = 'landing' | 'services' | 'blog';
-type Intent = 'how' | 'tiers' | 'signin';
+type Intent = 'how' | 'tiers' | 'signin' | 'joinfree';
 
 // The public pages share one header. Links to the join page's sections work from any page: the
-// section (or Sign in) is remembered for a moment, and the join page picks it up when it opens.
+// section (or Sign in, or joining free) is remembered for a moment, and the join page picks it up when it opens.
 const INTENT_KEY = 'joat:landing-intent';
 export function setLandingIntent(intent: Intent) {
   try { sessionStorage.setItem(INTENT_KEY, intent); } catch { /* private mode: they land at the top */ }
@@ -16,7 +16,7 @@ export function takeLandingIntent(): Intent | null {
   try {
     const v = sessionStorage.getItem(INTENT_KEY);
     sessionStorage.removeItem(INTENT_KEY);
-    return v === 'how' || v === 'tiers' || v === 'signin' ? v : null;
+    return v === 'how' || v === 'tiers' || v === 'signin' || v === 'joinfree' ? v : null;
   } catch {
     return null;
   }
