@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { PublicHeader } from '../components/PublicHeader';
+import { PublicHeader, setLandingIntent } from '../components/PublicHeader';
 import { SiteFooter } from '../components/SiteFooter';
-import { Link } from '../router';
+import { Link, useRouter } from '../router';
 import { useStore } from '../store';
 import { supabase } from '../supabase';
 import { fetchAdminPost, fetchQueue, type AdminPost, type QueueItem } from './BlogPost';
@@ -17,7 +17,9 @@ const day = (iso: string | null) => {
 export function Blog() {
   const [posts, setPosts] = useState<SitePost[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const isAdmin = !!useStore().state.member?.isAdmin;
+  const { state } = useStore();
+  const { navigate } = useRouter();
+  const isAdmin = !!state.member?.isAdmin;
   const [next, setNext] = useState<AdminPost | null>(null);
   const [queue, setQueue] = useState<QueueItem[]>([]);
 
@@ -60,6 +62,12 @@ export function Blog() {
             <p className="eyebrow">Blog</p>
             <h1 className="display-l">What I'm thinking about</h1>
             <p className="lede">I write about whatever I'm learning at the time, and there's usually something hidden in each post for you to find.</p>
+            {state.status !== 'loading' && !state.member && (
+              <div className="blog-join">
+                <p><strong>Join the Open Hand and get my blog in your inbox every Sunday.</strong> It's free, and you can unsubscribe whenever you like.</p>
+                <button type="button" className="btn btn--accent" onClick={() => { setLandingIntent('joinfree'); navigate('/'); }}>Join free</button>
+              </div>
+            )}
           </div>
         </section>
 
